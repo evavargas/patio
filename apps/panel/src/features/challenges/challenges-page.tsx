@@ -88,32 +88,33 @@ function ChallengeList({ params, setParam, clear }: { params: URLSearchParams; s
       <form role="search" aria-label={t("players.filters")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" onSubmit={(e) => e.preventDefault()}>
         <div className="flex flex-col gap-1">
           <Label htmlFor="f-status">{t("challenges.status")}</Label>
-          <Select id="f-status" value={status} onChange={(e) => setParam("status", e.target.value === "active" ? "" : e.target.value)}>
-            <option value="active">{t("challenges.statusActive")}</option>
-            <option value="archived">{t("challenges.statusArchived")}</option>
-          </Select>
+          <Select
+            id="f-status"
+            value={status}
+            onValueChange={(v) => setParam("status", v === "active" ? "" : v)}
+            options={[
+              { value: "active", label: t("challenges.statusActive") },
+              { value: "archived", label: t("challenges.statusArchived") },
+            ]}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="f-mechanic">{t("challenges.mechanic")}</Label>
-          <Select id="f-mechanic" value={mechanic} onChange={(e) => setParam("mechanic", e.target.value)}>
-            <option value="">{t("challenges.all")}</option>
-            {MECHANICS.map((x) => (
-              <option key={x} value={x}>
-                {t(`challenges.mechanics.${x}`)}
-              </option>
-            ))}
-          </Select>
+          <Select
+            id="f-mechanic"
+            value={mechanic}
+            onValueChange={(v) => setParam("mechanic", v)}
+            options={[{ value: "", label: t("challenges.all") }, ...MECHANICS.map((x) => ({ value: x, label: t(`challenges.mechanics.${x}`) }))]}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="f-family">{t("challenges.family")}</Label>
-          <Select id="f-family" value={family} onChange={(e) => setParam("family", e.target.value)}>
-            <option value="">{t("challenges.all")}</option>
-            {FAMILIES.map((x) => (
-              <option key={x} value={x}>
-                {t(`family.${x}`)}
-              </option>
-            ))}
-          </Select>
+          <Select
+            id="f-family"
+            value={family}
+            onValueChange={(v) => setParam("family", v)}
+            options={[{ value: "", label: t("challenges.all") }, ...FAMILIES.map((x) => ({ value: x, label: t(`family.${x}`) }))]}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="f-difficulty">{t("challenges.difficulty")}</Label>

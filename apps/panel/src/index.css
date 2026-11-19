@@ -22,3 +22,17 @@
     }
   }
 }
+
+/* Campo de fecha nativo: misma altura y espacio que el resto de inputs; el icono del calendario queda a la derecha. */
+input[type="date"] {
+  display: flex;
+  align-items: center;
+}
+input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-inline-start: calc(var(--spacing) * 2);
+  padding: 0;
+  cursor: pointer;
+}

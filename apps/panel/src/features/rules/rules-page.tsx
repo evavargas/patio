@@ -79,14 +79,12 @@ function RulesFormView({ rules, canEdit }: { rules: PanelRules; canEdit: boolean
                   <FormField id={`rq-d-${q.key}`} label={`${t("rules.difficulty")} (${qi + 1})`} inputMode="numeric" value={q.difficulty} onChange={(e) => setLevel(l.key, (x) => ({ ...x, reqs: x.reqs.map((r) => (r.key === q.key ? { ...r, difficulty: e.target.value } : r)) }))} />
                   <div className="flex flex-col gap-1">
                     <Label htmlFor={`rq-f-${q.key}`}>{`${t("challenges.family")} (${qi + 1})`}</Label>
-                    <Select id={`rq-f-${q.key}`} value={q.family} onChange={(e) => setLevel(l.key, (x) => ({ ...x, reqs: x.reqs.map((r) => (r.key === q.key ? { ...r, family: e.target.value } : r)) }))}>
-                      <option value="">{t("rules.anyFamily")}</option>
-                      {FAMILIES.map((x) => (
-                        <option key={x} value={x}>
-                          {t(`family.${x}`)}
-                        </option>
-                      ))}
-                    </Select>
+                    <Select
+                      id={`rq-f-${q.key}`}
+                      value={q.family}
+                      onValueChange={(v) => setLevel(l.key, (x) => ({ ...x, reqs: x.reqs.map((r) => (r.key === q.key ? { ...r, family: v } : r)) }))}
+                      options={[{ value: "", label: t("rules.anyFamily") }, ...FAMILIES.map((x) => ({ value: x, label: t(`family.${x}`) }))]}
+                    />
                   </div>
                   <FormField id={`rq-m-${q.key}`} label={`${t("rules.minCount")} (${qi + 1})`} inputMode="numeric" value={q.min} onChange={(e) => setLevel(l.key, (x) => ({ ...x, reqs: x.reqs.map((r) => (r.key === q.key ? { ...r, min: e.target.value } : r)) }))} />
                   {canEdit && (

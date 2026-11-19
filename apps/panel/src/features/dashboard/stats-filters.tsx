@@ -39,14 +39,12 @@ export function StatsFilterBar({ filters, setParam, firstDay, lastDay }: { filte
     <form role="search" aria-label={t("dashboard.filters")} className="grid gap-4 sm:grid-cols-3" onSubmit={(e) => e.preventDefault()}>
       <div className="flex flex-col gap-1">
         <Label htmlFor="s-group">{t("players.group")}</Label>
-        <Select id="s-group" value={filters.groupId ?? ""} onChange={(e) => setParam("group", e.target.value)}>
-          <option value="">{t("players.allGroups")}</option>
-          {groups.data?.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.name}
-            </option>
-          ))}
-        </Select>
+        <Select
+          id="s-group"
+          value={filters.groupId ?? ""}
+          onValueChange={(v) => setParam("group", v)}
+          options={[{ value: "", label: t("players.allGroups") }, ...(groups.data ?? []).map((g) => ({ value: g.id, label: g.name }))]}
+        />
       </div>
       <div className="flex flex-col gap-1">
         <Label htmlFor="s-from">{t("dashboard.from")}</Label>

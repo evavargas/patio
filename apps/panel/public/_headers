@@ -1,6 +1,10 @@
 # Cloudflare Pages. CSP estricta: sin scripts en linea.
+# style-src admite dos <style> en linea por hash, ambos de Radix Select 2.4.1 (version exacta): (1) ocultar la barra del
+# menu (lo verifica src/csp.test.ts) y (2) el bloqueo de scroll de react-remove-scroll con compensacion de barra 0px.
+# Con barras de desplazamiento clasicas (compensacion > 0px) el hash (2) no coincide: el navegador lo bloquea, solo se
+# pierde el bloqueo de scroll de fondo y queda un aviso en consola. Si se actualiza Radix, recalcular.
 # API_ORIGIN lo reemplaza la compilacion (vite.config.ts) por el origen de VITE_API_URL. No lo edites a mano.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' API_ORIGIN; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'sha256-441zG27rExd4/il+NvIqyL8zFx5XmyNQtE381kSkUJk=' 'sha256-nzTgYzXYDNe6BAHiiI7NNlfK8n/auuOAhh2t92YvuXo='; img-src 'self'; font-src 'self'; connect-src 'self' API_ORIGIN; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

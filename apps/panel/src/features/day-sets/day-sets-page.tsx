@@ -77,14 +77,12 @@ export function DaySetsPage() {
         <>
           <div className="flex max-w-md flex-col gap-1">
             <Label htmlFor="ds-group">{t("players.group")}</Label>
-            <Select id="ds-group" value={group} onChange={(e) => setParams({ group: e.target.value, month }, { replace: true })}>
-              {isAdmin && <option value="general">{t("daySets.general")}</option>}
-              {groupList.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.name}
-                </option>
-              ))}
-            </Select>
+            <Select
+              id="ds-group"
+              value={group}
+              onValueChange={(v) => setParams({ group: v, month }, { replace: true })}
+              options={[...(isAdmin ? [{ value: "general", label: t("daySets.general") }] : []), ...groupList.map((g) => ({ value: g.id, label: g.name }))]}
+            />
           </div>
 
           <section aria-labelledby="ds-cal" className="flex flex-col gap-3">

@@ -34,14 +34,14 @@ function AssetSelect({ id, label, value, onChange, error }: { id: string; label:
   return (
     <div className="flex flex-col gap-1">
       <Label htmlFor={id}>{label}</Label>
-      <Select id={id} value={value} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{t("challenges.chooseAsset")}</option>
-        {ids.map((a) => (
-          <option key={a} value={a}>
-            {t(`assets.${a}`, { defaultValue: a })}
-          </option>
-        ))}
-      </Select>
+      <Select
+        id={id}
+        value={value}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        onValueChange={onChange}
+        options={[{ value: "", label: t("challenges.chooseAsset") }, ...ids.map((a) => ({ value: a, label: t(`assets.${a}`, { defaultValue: a }) }))]}
+      />
       <GroupError id={`${id}-error`} code={error} />
     </div>
   );
@@ -93,10 +93,15 @@ function Fields({ f, set, errors }: { f: FormState; set: (p: Partial<FormState>)
         <FormField id="dd-cont-count" label={t("challenges.containerCount")} inputMode="numeric" value={f.ddContainerCount} onChange={(e) => set({ ddContainerCount: e.target.value })} error={fe("ddContainerCount")} />
         <div className="flex flex-col gap-1">
           <Label htmlFor="dd-rule">{t("challenges.rule")}</Label>
-          <Select id="dd-rule" value={f.ddRule} onChange={(e) => set({ ddRule: e.target.value === "targetCounts" ? "targetCounts" : "equalShare" })}>
-            <option value="equalShare">{t("challenges.ruleEqualShare")}</option>
-            <option value="targetCounts">{t("challenges.ruleTargetCounts")}</option>
-          </Select>
+          <Select
+            id="dd-rule"
+            value={f.ddRule}
+            onValueChange={(v) => set({ ddRule: v === "targetCounts" ? "targetCounts" : "equalShare" })}
+            options={[
+              { value: "equalShare", label: t("challenges.ruleEqualShare") },
+              { value: "targetCounts", label: t("challenges.ruleTargetCounts") },
+            ]}
+          />
         </div>
         {f.ddRule === "targetCounts" && (
           <FormField id="dd-counts" label={t("challenges.targetCounts")} hint={t("challenges.targetCountsHint")} value={f.ddCounts} onChange={(e) => set({ ddCounts: e.target.value })} error={fe("ddCounts")} />
@@ -167,14 +172,12 @@ function EditorForm({ id, initial, onDone }: { id: string | null; initial: FormS
           <FormField id="c-points" label={t("challenges.points")} hint={t("challenges.pointsHint")} inputMode="numeric" value={f.points} onChange={(e) => set({ points: e.target.value })} error={shown.points ? t(`challenges.err.${shown.points}`) : null} />
           <div className="flex flex-col gap-1">
             <Label htmlFor="c-family">{t("challenges.family")}</Label>
-            <Select id="c-family" value={f.family} onChange={(e) => set({ family: e.target.value })}>
-              <option value="">{t("challenges.noFamily")}</option>
-              {FAMILIES.map((x) => (
-                <option key={x} value={x}>
-                  {t(`family.${x}`)}
-                </option>
-              ))}
-            </Select>
+            <Select
+              id="c-family"
+              value={f.family}
+              onValueChange={(v) => set({ family: v })}
+              options={[{ value: "", label: t("challenges.noFamily") }, ...FAMILIES.map((x) => ({ value: x, label: t(`family.${x}`) }))]}
+            />
           </div>
         </div>
         <fieldset className="flex flex-col gap-2">
@@ -193,13 +196,12 @@ function EditorForm({ id, initial, onDone }: { id: string | null; initial: FormS
       <Section title={t("challenges.mechanic")}>
         <div className="flex flex-col gap-1">
           <Label htmlFor="c-type">{t("challenges.mechanic")}</Label>
-          <Select id="c-type" value={f.type} onChange={(e) => set({ type: TYPES.find((x) => x === e.target.value) ?? f.type })}>
-            {TYPES.map((x) => (
-              <option key={x} value={x}>
-                {t(`challenges.mechanics.${x}`)}
-              </option>
-            ))}
-          </Select>
+          <Select
+            id="c-type"
+            value={f.type}
+            onValueChange={(v) => set({ type: TYPES.find((x) => x === v) ?? f.type })}
+            options={TYPES.map((x) => ({ value: x, label: t(`challenges.mechanics.${x}`) }))}
+          />
           <p className="text-sm text-text-muted">{t(`challenges.mechanicHelp.${f.type}`)}</p>
         </div>
         <Fields f={f} set={set} errors={shown} />

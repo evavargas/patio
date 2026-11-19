@@ -84,15 +84,16 @@ export function PlayersPage() {
       <form role="search" aria-label={t("players.filters")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(e) => e.preventDefault()}>
         <div className="flex flex-col gap-1">
           <Label htmlFor="f-group">{t("players.group")}</Label>
-          <Select id="f-group" value={group} onChange={(e) => setParam("group", e.target.value)}>
-            <option value="">{t("players.allGroups")}</option>
-            {isAdmin && <option value="none">{t("players.noGroup")}</option>}
-            {groups.data?.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name}
-              </option>
-            ))}
-          </Select>
+          <Select
+            id="f-group"
+            value={group}
+            onValueChange={(v) => setParam("group", v)}
+            options={[
+              { value: "", label: t("players.allGroups") },
+              ...(isAdmin ? [{ value: "none", label: t("players.noGroup") }] : []),
+              ...(groups.data ?? []).map((g) => ({ value: g.id, label: g.name })),
+            ]}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <Label htmlFor="f-level">{t("players.level")}</Label>
