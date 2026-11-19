@@ -40,7 +40,7 @@ function school(b: Builder) {
 
 function ground(b: Builder) {
   b.add(new PlaneGeometry(160, 160), P.grass, [0, -0.01, 0], [-Math.PI / 2, 0, 0]);
-  b.add(new PlaneGeometry(8, 8), P.dirt, [12.4, 0.01, -12.2], [-Math.PI / 2, 0, 0]); // tierra bajo las hamacas
+  b.add(new PlaneGeometry(8, 8), P.dirt, [12.4, 0.004, -12.2], [-Math.PI / 2, 0, 0]); // tierra bajo las hamacas
   // veredas con cordon
   b.box([22, 0.12, 2.5], P.sidewalk, [-3, 0.06, -10.25]);
   b.box([22, 0.13, 0.15], P.curb, [-3, 0.065, -8.95]);
