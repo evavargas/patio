@@ -49,7 +49,15 @@ export function Hud() {
                       aria-disabled={isDone}
                       onClick={() => useGameStore.getState().openToy(i)}
                     >
-                      {t(isDone ? 'toyDone' : 'toyOpen', { n: i + 1 })}
+                      {t('toyOpen', { n: i + 1 })}
+                      {isDone && (
+                        <>
+                          <svg className="check-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                          <span className="sr-only">{t('toyDone')}</span>
+                        </>
+                      )}
                     </button>
                   </li>
                 );

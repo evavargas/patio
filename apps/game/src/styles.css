@@ -99,6 +99,7 @@ legend { padding: 0; margin-bottom: var(--space-2); font-weight: var(--t-weight-
 .status { min-height: 1.5rem; font-weight: var(--t-weight-bold); color: var(--c-success); }
 .perf-banner { position: fixed; left: var(--space-3); bottom: var(--space-3); margin: 0; padding: var(--space-2) var(--space-3); background: var(--c-surface); border-radius: var(--t-radius-md); }
 pre { max-height: 50vh; overflow: auto; padding: var(--space-2); font-size: var(--t-text-xs); background: var(--c-surface-raised); border: var(--border-width) solid var(--c-border); }
+.check-icon { width: 1.1em; height: 1.1em; margin-inline-start: var(--space-2); vertical-align: -0.15em; color: var(--c-success); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
