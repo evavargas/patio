@@ -2,10 +2,11 @@ import { useFrame } from '@react-three/fiber';
 import { CapsuleCollider, RigidBody, useBeforePhysicsStep, useRapier, type RapierRigidBody } from '@react-three/rapier';
 import { Suspense, useEffect, useRef } from 'react';
 import { Vector3, type Group } from 'three';
-import { inputState, playerMotion, playerPosition, resolveInput } from '../input/input-state';
+import { cameraState, inputState, playerMotion, playerPosition, resolveInput } from '../input/input-state';
 import { markPlayable } from '../perf/perf-recorder';
 import { stepPerfScript } from '../perf/perf-script';
 import { Alien, HALF } from './Alien';
+import { clampPitch, orbitOffset } from './camera-math';
 
 type Controller = ReturnType<ReturnType<typeof useRapier>['world']['createCharacterController']>;
 
@@ -15,12 +16,16 @@ const JUMP_SPEED = 7;
 const GRAVITY = 20;
 const RADIUS = 0.4;
 // Tercera persona en 3/4: baja y cercana, con el personaje en el tercio alto para dejar libre abajo el espacio del HUD.
-const CAMERA_OFFSET = new Vector3(2.4, 2.9, 7.4);
-const LOOK_OFFSET = new Vector3(0, 0.1, -3);
+const CAMERA_DISTANCE = Math.hypot(2.4, 2.9, 7.4);
+const LOOK_AHEAD = 3;
+const LOOK_HEIGHT = 0.1;
+const KEY_YAW_SPEED = 1.6; // rad/s con Q/E
+const KEY_PITCH_SPEED = 0.9; // rad/s con R/F
 const CAMERA_LIMIT = 13.5;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const tmp = new Vector3();
+const tmp2 = new Vector3();
 
 export function Player() {
   const { world } = useRapier();
@@ -75,10 +80,18 @@ export function Player() {
     playerPosition.y = tmp.y;
     playerPosition.z = tmp.z;
     const k = reducedMotion ? 1 : 1 - Math.exp(-6 * delta);
+    // Orbita: el teclado mueve el objetivo; yaw y pitch lo siguen con inercia (directo con movimiento reducido).
+    const cs = cameraState;
+    cs.targetYaw += cs.keyYaw * KEY_YAW_SPEED * delta;
+    cs.targetPitch = clampPitch(cs.targetPitch + cs.keyPitch * KEY_PITCH_SPEED * delta);
+    const ko = reducedMotion ? 1 : 1 - Math.exp(-12 * delta);
+    cs.yaw += (cs.targetYaw - cs.yaw) * ko;
+    cs.pitch += (cs.targetPitch - cs.pitch) * ko;
+    const [ox, oy, oz] = orbitOffset(cs.yaw, cs.pitch, CAMERA_DISTANCE);
     const cam = state.camera;
-    cam.position.lerp(tmp.clone().add(CAMERA_OFFSET), k);
+    cam.position.lerp(tmp2.set(tmp.x + ox, tmp.y + oy, tmp.z + oz), k);
     cam.position.x = Math.max(-CAMERA_LIMIT, Math.min(CAMERA_LIMIT, cam.position.x));
-    cam.lookAt(tmp.x + LOOK_OFFSET.x, tmp.y + LOOK_OFFSET.y, tmp.z + LOOK_OFFSET.z);
+    cam.lookAt(tmp.x - Math.sin(cs.yaw) * LOOK_AHEAD, tmp.y + LOOK_HEIGHT, tmp.z - Math.cos(cs.yaw) * LOOK_AHEAD);
     if (++frames.current === 3 && controller.current) markPlayable(state.gl.getContext());
   });
 

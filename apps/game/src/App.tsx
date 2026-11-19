@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChallengeScreen } from './challenge/ChallengeScreen';
 import { boot, enterDay, leaveToYard, refreshDay } from './game-actions';
 import { useGameStore } from './game-store';
 import { t } from './i18n/texts';
+import { attachCameraDrag } from './input/camera-drag';
 import { attachKeyboard } from './input/input-state';
 import { loadPerfFixture } from './perf/perf-fixture';
 import { isPerfMode } from './perf/perf-recorder';
@@ -21,7 +22,9 @@ export function App() {
   const hasResult = useGameStore((s) => s.perfResult !== null);
   const score = useGameStore((s) => s.score);
   useGameStore((s) => s.locale); // re-renderiza los textos al cambiar de idioma
+  const sceneRef = useRef<HTMLDivElement>(null);
   useEffect(attachKeyboard, []);
+  useEffect(() => (sceneRef.current ? attachCameraDrag(sceneRef.current) : undefined), []);
   useEffect(() => {
     if (isPerfMode) return loadPerfFixture();
     void boot();
@@ -33,7 +36,7 @@ export function App() {
 
   return (
     <>
-      <div className="scene">
+      <div className="scene" ref={sceneRef}>
         <Scene />
       </div>
       {screen === 'boot' && !isPerfMode && (

@@ -207,6 +207,15 @@ Detalle en `docs/design/prototipo-pantallas.md`. Sin fecha a pedido de la person
 - Atlas abierto a `0.0.0.0/0` por falta de IP fija en Cloud Run; protegen contraseñas largas y cuentas de base con permisos mínimos. Runbook: `docs/runbook-despliegue.md`.
 - La API en producción rechaza arrancar sin `MONGODB_URI`, `MONGODB_DB`, secretos de 32 o más caracteres distintos entre sí, `PANEL_URL` y `SMTP_*` (probado en el contenedor). El seed se niega fuera de `NODE_ENV=development` contra Mongo local (probado en la imagen).
 
+## 2026-11-19 (juego: cámara orbital por arrastre)
+
+- Arrastrar la escena (Pointer Events; mouse con botón izquierdo o un dedo) gira la cámara alrededor del alien: yaw completo, pitch acotado a 0,1 a 0,95 rad (~6 a 54 grados, ni desde el suelo ni cenital), distancia fija, sin zoom. Decidido con la persona responsable: NO click-para-caminar y NO giro con el mouse sin apretar (rompe móvil, accesibilidad y el HUD).
+- Umbral de 6 px: por debajo no se captura el puntero, así un toque corto sigue abriendo la caja (R3F `onClick`); recién al pasar el umbral se hace `setPointerCapture`. El joystick captura su propio puntero, por eso joystick y cámara funcionan con dos dedos. Los eventos se ignoran si `screen !== 'yard'`.
+- Alternativa de teclado (WCAG 2.2): Q/E giran, R/F inclinan. Texto en el catálogo es-UY/en (`moveHint`).
+- El movimiento (flechas, WASD, joystick) es relativo al yaw suavizado de la cámara; el guion `?perf=1` queda en ejes de mundo para que el circuito sea el mismo. Estado de cámara en `cameraState` (referencias), mutado en `useFrame`; inercia ligera, directo con `prefers-reduced-motion`.
+- Se corrigió el HUD: `.hud-top` y `.hud-bottom` tenían `pointer-events: auto` y tapaban franjas enteras de la escena; ahora solo los controles reciben toques.
+- Verificado en Chrome headless (SwiftShader) por CDP con mouse y touch emulado. Sin medir en dispositivo real (táctil físico, inercia, fps).
+
 ## Decisiones anteriores (resumen)
 
 - Sin modo offline. Sin consentimiento parental: solo casilla de términos. ID aleatorio generado por la app, apodo libre con filtro, guardado en el servidor.
