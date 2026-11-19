@@ -1,10 +1,9 @@
-import { OBSTACLES, SIZE, TREES } from './layout-data';
+import { KEEP_CLEAR, OBSTACLES, PLAY_AREA } from './layout-data';
 import { PALETTE } from './palette';
 
 export type ToyPlacement = { position: readonly [number, number, number]; variant: number };
 
 const GRID_STEP = 2;
-const EDGE_MARGIN = 4; // lejos de los arboles y vallas
 const CLEARANCE = 2; // distancia a obstaculos, arboles y punto de salida
 const MIN_TOY_DISTANCE = 5;
 
@@ -26,16 +25,16 @@ export function createRandom(seed: number): () => number {
   };
 }
 
-// Puntos validos precalculados: grilla dentro del patio, fuera de obstaculos, arboles y punto de salida.
+// Puntos validos precalculados: grilla sobre el asfalto, fuera de obstaculos y de la rayuela pintada.
+// El punto de salida (0, 0) queda libre.
 const VALID_POINTS: ReadonlyArray<readonly [number, number]> = (() => {
   const points: Array<readonly [number, number]> = [];
-  const limit = SIZE - EDGE_MARGIN;
-  for (let x = -limit; x <= limit; x += GRID_STEP) {
-    for (let z = -limit; z <= limit; z += GRID_STEP) {
+  for (let x = PLAY_AREA.x[0]; x <= PLAY_AREA.x[1]; x += GRID_STEP) {
+    for (let z = PLAY_AREA.z[0]; z <= PLAY_AREA.z[1]; z += GRID_STEP) {
       const isFree =
         Math.hypot(x, z) > CLEARANCE * 2 &&
         OBSTACLES.every((o) => Math.abs(x - o.pos[0]) > o.size[0] / 2 + CLEARANCE || Math.abs(z - o.pos[2]) > o.size[2] / 2 + CLEARANCE) &&
-        TREES.every((tree) => Math.hypot(x - tree[0], z - tree[2]) > CLEARANCE + 1.5);
+        KEEP_CLEAR.every((k) => Math.abs(x - k.x) > k.rx || Math.abs(z - k.z) > k.rz);
       if (isFree) points.push([x, z]);
     }
   }
@@ -62,7 +61,7 @@ export function layoutToys(playerId: string, date: string, count: number): ToyPl
     }
   }
   return chosen.map(([x, z]) => ({
-    position: [x, 0.6, z] as const,
-    variant: Math.floor(random() * PALETTE.toys.length),
+    position: [x, 0, z] as const,
+    variant: Math.floor(random() * PALETTE.toyTints.length),
   }));
 }

@@ -76,7 +76,7 @@ Apodos duplicados dentro de un grupo, límite de frecuencia de gestos, silenciar
 | Forma de guardado | Si el panel guarda las palabras ya normalizadas (mayúsculas y tildes) o el servidor normaliza al comparar. |
 | Creación del documento | Quién crea `settings/bannedWords` (comando de carga inicial o primer PUT del panel). Hoy su ausencia equivale a versión 0. |
 | Caché en memoria | Doc 03 sugiere cachear la lista en la instancia; hoy cada pedido hace 1 lectura (aceptable, el navegador cachea 60 s). |
-| Atlas M0 y versión | Confirmar la versión de servidor de Atlas M0 (se asume 8.0) y que `mongo:8.0.34` es compatible. |
+| Atlas M0 y versión | Confirmar la versión de servidor de Atlas M0 (se asume 8.0) y que `mongo:8.0.38` es compatible. |
 
 ## Lint
 
@@ -199,3 +199,6 @@ Apodos duplicados dentro de un grupo, límite de frecuencia de gestos, silenciar
 | Despliegue: valores a verificar | `TRUST_PROXY_HOPS` real detrás de Cloud Run (prueba en el runbook), versión de MongoDB de Atlas M0, que Pages acepte `PNPM_VERSION=12.10.1` y `NODE_VERSION=24.18.0`, almacenamiento gratuito de Artifact Registry, límite diario de Gmail SMTP. |
 | Despliegue: CSP | El juego no tiene CSP todavía (falta medir three.js y Rapier). La CSP del panel usa `style-src 'self'`: a probar en navegador por si algún componente usa estilos en línea. |
 | Despliegue: Atlas abierto | Atlas con `0.0.0.0/0` porque Cloud Run no tiene IP fija (riesgo registrado en el runbook). Revisar si el proyecto deja de ser gratuito. |
+| Escena: alien en gama baja | `alien-low.glb` (res 0.4) está en el repo pero no se usa. Falta criterio (por dispositivo medido) para elegirlo. El alien son ~35 mallas que cuentan doble por la sombra; si hiciera falta bajar draw calls, evaluar un proxy de sombra. |
+| Escena: diferencias con Stitch | Faltan cables y poste con cables, banco, textura de grietas fina, nubes volumétricas y follaje detallado; el aro queda cerca del edificio. Wave del alien al llegar a un juguete no está conectado (opcional). |
+| Escena: rendimiento | Sombra 2048 y textura de asfalto 1664x1536 (~13 MB con mipmaps), sin medir en dispositivo. Bajar a 1024 y a la mitad de resolución si no alcanza. |

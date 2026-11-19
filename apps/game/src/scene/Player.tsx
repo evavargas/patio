@@ -1,11 +1,11 @@
 import { useFrame } from '@react-three/fiber';
 import { CapsuleCollider, RigidBody, useBeforePhysicsStep, useRapier, type RapierRigidBody } from '@react-three/rapier';
-import { useEffect, useRef } from 'react';
-import { Vector3, type Mesh } from 'three';
-import { inputState, playerPosition, resolveInput } from '../input/input-state';
+import { Suspense, useEffect, useRef } from 'react';
+import { Vector3, type Group } from 'three';
+import { inputState, playerMotion, playerPosition, resolveInput } from '../input/input-state';
 import { markPlayable } from '../perf/perf-recorder';
 import { stepPerfScript } from '../perf/perf-script';
-import { PALETTE } from './palette';
+import { Alien, HALF } from './Alien';
 
 type Controller = ReturnType<ReturnType<typeof useRapier>['world']['createCharacterController']>;
 
@@ -13,16 +13,19 @@ const STEP = 1 / 60;
 const SPEED = 5;
 const JUMP_SPEED = 7;
 const GRAVITY = 20;
-const HALF = 0.5;
-const RADIUS = 0.35;
-const CAMERA_OFFSET = new Vector3(0, 7, 9);
+const RADIUS = 0.4;
+// Tercera persona en 3/4: baja y cercana, con el personaje en el tercio alto para dejar libre abajo el espacio del HUD.
+const CAMERA_OFFSET = new Vector3(2.4, 2.9, 7.4);
+const LOOK_OFFSET = new Vector3(0, 0.1, -3);
+const CAMERA_LIMIT = 13.5;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const tmp = new Vector3();
 
 export function Player() {
   const { world } = useRapier();
   const body = useRef<RapierRigidBody>(null);
-  const visual = useRef<Mesh>(null);
+  const visual = useRef<Group>(null);
   const controller = useRef<Controller | null>(null);
   const vy = useRef(0);
   const grounded = useRef(false);
@@ -59,6 +62,7 @@ export function Player() {
     });
     const m = c.computedMovement();
     grounded.current = c.computedGrounded();
+    playerMotion.grounded = grounded.current;
     pos.current = { x: pos.current.x + m.x, y: pos.current.y + m.y, z: pos.current.z + m.z };
     b.setNextKinematicTranslation(pos.current);
   });
@@ -70,24 +74,22 @@ export function Player() {
     playerPosition.x = tmp.x;
     playerPosition.y = tmp.y;
     playerPosition.z = tmp.z;
-    if (inputState.moveX || inputState.moveZ) v.rotation.y = Math.atan2(inputState.moveX, inputState.moveZ);
-    const k = 1 - Math.exp(-6 * delta);
-    state.camera.position.lerp(tmp.clone().add(CAMERA_OFFSET), k);
-    state.camera.lookAt(tmp.x, tmp.y, tmp.z);
+    const k = reducedMotion ? 1 : 1 - Math.exp(-6 * delta);
+    const cam = state.camera;
+    cam.position.lerp(tmp.clone().add(CAMERA_OFFSET), k);
+    cam.position.x = Math.max(-CAMERA_LIMIT, Math.min(CAMERA_LIMIT, cam.position.x));
+    cam.lookAt(tmp.x + LOOK_OFFSET.x, tmp.y + LOOK_OFFSET.y, tmp.z + LOOK_OFFSET.z);
     if (++frames.current === 3 && controller.current) markPlayable(state.gl.getContext());
   });
 
   return (
     <RigidBody ref={body} type="kinematicPosition" colliders={false} position={[0, 1, 0]}>
       <CapsuleCollider args={[HALF - RADIUS, RADIUS]} />
-      <mesh ref={visual} castShadow>
-        <capsuleGeometry args={[RADIUS, 2 * (HALF - RADIUS), 6, 12]} />
-        <meshStandardMaterial color={PALETTE.player} />
-        <mesh position={[0, 0.45, 0.1]} castShadow>
-          <sphereGeometry args={[0.3, 12, 12]} />
-          <meshStandardMaterial color={PALETTE.playerHead} />
-        </mesh>
-      </mesh>
+      <group ref={visual}>
+        <Suspense fallback={null}>
+          <Alien />
+        </Suspense>
+      </group>
     </RigidBody>
   );
 }

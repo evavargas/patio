@@ -14,7 +14,7 @@ pnpm dev:game          # http://localhost:5173
 ```
 
 - Juego normal: `http://localhost:5173/`. Flechas o WASD, espacio para saltar, joystick y botón en pantalla táctil, botón "Abrir desafío".
-- Prueba: `http://localhost:5173/?perf=1`. No toques nada durante 60 s: 45 s de guion (circuito caminando, saltos cada 3 s, cruza el escalón) y 15 s con el desafío abierto y el bucle de R3F en pausa (`frameloop="never"`). Al terminar se muestra el resumen y el JSON (descargar o copiar). También queda en `window.__perfResult`.
+- Prueba: `http://localhost:5173/?perf=1`. No toques nada durante 60 s: 45 s de guion (circuito caminando por el asfalto, rozando la vereda, saltos cada 3 s) y 15 s con el desafío abierto y el bucle de R3F en pausa (`frameloop="never"`). Al terminar se muestra el resumen y el JSON (descargar o copiar). También queda en `window.__perfResult`.
 - Parámetros opcionales: `device=<etiqueta>` (queda en el JSON, usá marca y modelo), `dpr=<n>` (factor de píxeles, máximo 2; sirve para probar bajar calidad), `duration=<s>` (solo para depurar el guion; la medición oficial es 60).
 - Para medir en celular por red local: `pnpm dev:game` ya escucha en la red; abrí `http://<IP-de-la-compu>:5173/?perf=1&device=...`. Mejor medir con `pnpm build` y servir `dist/` (por ejemplo `pnpm --filter @patio/game exec vite preview --host`), porque el modo dev agrega costo.
 

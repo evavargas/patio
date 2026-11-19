@@ -1,7 +1,7 @@
 import { inputState, scriptVector } from '../input/input-state';
 import { isScriptRunning } from './perf-recorder';
 
-// Circuito caminando por el borde del patio; cruza el escalon en z=8.
+// Circuito caminando por el asfalto; el tramo del fondo roza la vereda (z=-8) y sube el cordon.
 const WAYPOINTS: ReadonlyArray<readonly [number, number]> = [
   [8, 8],
   [8, -8],

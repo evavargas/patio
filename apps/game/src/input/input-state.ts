@@ -6,6 +6,8 @@ export const inputState = {
 };
 
 export const playerPosition = { x: 0, y: 0, z: 0 };
+// Lo escribe la fisica y lo lee la animacion, por referencia.
+export const playerMotion = { grounded: true };
 
 const keys = new Set<string>();
 
