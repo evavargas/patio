@@ -2,6 +2,7 @@ import type {
   BannedWordsResponse,
   DayResponse,
   ErrorBody,
+  MeResponse,
   RecoverPlayerRequest,
   RecoverPlayerResponse,
   RegisterPlayerRequest,
@@ -74,3 +75,4 @@ export const recoverPlayer = (body: RecoverPlayerRequest) => request<RecoverPlay
 export const getDay = (token: string) => request<DayResponse>('/day', { token });
 export const submitResult = (token: string, body: SubmitResultRequest) =>
   request<SubmitResultResponse>('/results', { method: 'POST', token, body });
+export const getMe = (token: string) => request<MeResponse>('/me', { token });

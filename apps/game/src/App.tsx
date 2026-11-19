@@ -10,6 +10,7 @@ import { PerfPanel } from './perf/PerfPanel';
 import { Scene } from './scene/Scene';
 import { Hud } from './ui/Hud';
 import { MessageScreen } from './ui/MessageScreen';
+import { ProfileScreen } from './ui/ProfileScreen';
 import { RecoverScreen } from './ui/RecoverScreen';
 import { RecoveryCodeScreen } from './ui/RecoveryCodeScreen';
 import { RegisterScreen } from './ui/RegisterScreen';
@@ -60,6 +61,7 @@ export function App() {
         />
       )}
       {screen === 'yard' && !hasResult && <Hud />}
+      {screen === 'profile' && <ProfileScreen key={screen} />}
       {screen === 'challenge' && <ChallengeScreen />}
       {isPerfMode && <PerfPanel />}
     </>

@@ -149,3 +149,11 @@ export function closeActiveChallenge(): void {
 export function leaveToYard(): void {
   set({ screen: 'yard' });
 }
+
+export function openProfile(): void {
+  if (store.getState().screen === 'yard') set({ screen: 'profile' });
+}
+
+export function closeProfile(): void {
+  set({ screen: 'yard', focusProfileButton: true });
+}

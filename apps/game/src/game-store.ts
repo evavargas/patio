@@ -13,6 +13,7 @@ export type Screen =
   | 'recoveryCode'
   | 'recover'
   | 'yard'
+  | 'profile'
   | 'challenge'
   | 'noSet'
   | 'closing';
@@ -31,6 +32,8 @@ type GameState = {
   score: number;
   earned: Record<string, number>;
   activeIndex: number | null;
+  /** El patio devuelve el foco al boton Perfil al volver de esa pantalla. */
+  focusProfileButton: boolean;
   perfResult: PerfResult | null;
   openToy: (index: number) => void;
   openChallenge: () => void;
@@ -52,6 +55,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   score: 0,
   earned: {},
   activeIndex: null,
+  focusProfileButton: false,
   perfResult: null,
   openToy: (index) => {
     const { day, completed, screen } = get();

@@ -2,6 +2,18 @@
 // Cuando se elija libreria de i18n, este archivo es lo que se migra.
 const esUY = {
   appTitle: 'Patio',
+  profile: 'Mi perfil',
+  profileTitle: 'Mi perfil',
+  profileNickname: 'Tu apodo',
+  profileScore: 'Tus puntos',
+  profileScoreValue: '{score} puntos',
+  modeLegend: 'Cómo se ve',
+  modeLight: 'Claro',
+  modeDark: 'Oscuro',
+  modeSystem: 'Como el celular',
+  themeLabel: 'Colores',
+  languageLegend: 'Idioma',
+  backToYard: 'Volver al patio',
   sceneLabel: 'Patio de recreo en 3D con tu personaje y juguetes',
   moveHint: 'Moverse: flechas o WASD. Saltar: barra espaciadora.',
   jump: 'Saltar',
@@ -99,6 +111,18 @@ const esUY = {
 export type TextKey = keyof typeof esUY;
 
 const en: Record<TextKey, string> = {
+  profile: 'My profile',
+  profileTitle: 'My profile',
+  profileNickname: 'Your nickname',
+  profileScore: 'Your points',
+  profileScoreValue: '{score} points',
+  modeLegend: 'How it looks',
+  modeLight: 'Light',
+  modeDark: 'Dark',
+  modeSystem: 'Like the phone',
+  themeLabel: 'Colors',
+  languageLegend: 'Language',
+  backToYard: 'Back to the playground',
   appTitle: 'Patio',
   sceneLabel: '3D playground with your character and toys',
   moveHint: 'Move: arrow keys or WASD. Jump: space bar.',
