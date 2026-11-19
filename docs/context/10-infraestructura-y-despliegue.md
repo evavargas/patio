@@ -23,7 +23,7 @@ No hay dominio propio: panel, juego y API quedan en dominios compartidos (`pages
 
 ## Entornos
 
-- Local: `docker-compose.yml` en la raíz con UN servicio `mongo` (imagen `mongo:8.0.34`, contenedor `patio-mongo`, proyecto `patio`, volumen `patio-mongo-data`, puerto `127.0.0.1:27017`). `pnpm db:up` / `pnpm db:down` (down conserva los datos). Sin autenticación: es seguro SOLO porque el puerto queda atado a 127.0.0.1; sin datos reales. La API corre en el host con `pnpm dev:api`; todavía no hay servicio de la API en el compose.
+- Local: `docker-compose.yml` en la raíz con UN servicio `mongo` (imagen `mongo:8.0.38`, contenedor `patio-mongo`, proyecto `patio`, volumen `patio-mongo-data`, puerto `127.0.0.1:27017`). `pnpm db:up` / `pnpm db:down` (down conserva los datos). Sin autenticación: es seguro SOLO porque el puerto queda atado a 127.0.0.1; sin datos reales. La API corre en el host con `pnpm dev:api`; todavía no hay servicio de la API en el compose.
 - Producción.
 - Entorno de prueba: sería otro proyecto gratuito de Atlas y otro servicio de Cloud Run (a evaluar).
 

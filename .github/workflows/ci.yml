@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 20
     services:
       mongo:
-        image: mongo:8.0.34 # misma version que docker-compose.yml
+        image: mongo:8.0.38 # misma version que docker-compose.yml
         ports: ["27017:27017"]
         options: >-
           --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"

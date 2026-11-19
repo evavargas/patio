@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           test -n "$BACKUP_MONGODB_URI" && test -n "$BACKUP_ENCRYPTION_KEY"
           # mongodump viene en la imagen oficial de Mongo (misma version que el entorno local); la URI entra por variable, no por argumento
-          docker run --rm -e BACKUP_MONGODB_URI mongo:8.0.34 \
+          docker run --rm -e BACKUP_MONGODB_URI mongo:8.0.38 \
             sh -c 'mongodump --uri="$BACKUP_MONGODB_URI" --archive --gzip' > patio.archive.gz
           test -s patio.archive.gz
           printf '%s' "$BACKUP_ENCRYPTION_KEY" | gpg --batch --pinentry-mode loopback --passphrase-fd 0 \

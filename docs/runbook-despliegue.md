@@ -179,7 +179,7 @@ Usá el skill `backup-restore-drill`. Resumen con comandos (en tu máquina, base
 
 1. Descargá el artefacto más reciente (`gh run download <id>`).
 2. Descifrá: `gpg --batch --pinentry-mode loopback --passphrase "<clave>" --decrypt patio-AAAAMMDD.archive.gz.gpg > restore.archive.gz` (pedí la clave en una terminal limpia; no queda en el repo).
-3. Restaurá en Mongo local: `pnpm db:up`, luego `docker run --rm -i mongo:8.0.34 mongorestore --host host.docker.internal --archive --gzip --nsFrom 'patio.*' --nsTo 'patio_drill.*' < restore.archive.gz`.
+3. Restaurá en Mongo local: `pnpm db:up`, luego `docker run --rm -i mongo:8.0.38 mongorestore --host host.docker.internal --archive --gzip --nsFrom 'patio.*' --nsTo 'patio_drill.*' < restore.archive.gz`.
 4. Verificá conteos por colección, índices únicos y TTL recreados, y consultas clave (jugador por `tokenHash`, set por `{date, groupId}`, resultado por `eventId`). Medí el tiempo.
 5. Borrá `patio_drill`, el archivo descifrado y registrá fecha y resultado en `docs/memory/decisions.md`.
 
