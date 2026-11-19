@@ -2,6 +2,13 @@
 
 Formato: fecha, decisión, motivo breve, dónde aplica. Lo más reciente va arriba. Estado "doc pendiente" = decidido pero el documento original de arquitectura o diseño todavía no lo refleja.
 
+## 2026-11-19 (primer despliegue en la nube)
+
+- Atlas M0 `Cluster0Patio` en Google Cloud, MongoDB 8.0.39 (cierra el "a verificar" de la versión). Usuarios `patio_api` (readWrite) y `patio_backup` (read) solo sobre la base `patio`. Acceso de red `0.0.0.0/0` (Cloud Run sin IP fija, riesgo aceptado, ver runbook). Los secretos viven en `~/patio-secrets` de la persona responsable, fuera del repo.
+- API en Cloud Run, proyecto `patio-edu-906e31`, región `us-central1` (propuesta del runbook aceptada), servicio `patio-api`, máximo 5 instancias. Primer administrator creado con `create-admin` (cambio de contraseña obligatorio al primer ingreso).
+- Juego y panel en Cloudflare Pages por subida directa con `wrangler pages deploy` (proyectos `patio-game` y `patio-panel`), sin conectar GitHub. Los despliegues los hace una persona desde su máquina hasta que se conecte el repo. Wrangler delega Pages a Workers: el proyecto se creó con `--force`. Riesgo: si Cloudflare retira Pages, migrar a Workers con assets.
+- Pendiente: `TRUST_PROXY_HOPS` real (el `1` es provisorio), respaldo diario sin probar, presupuesto y alertas de Google Cloud.
+
 ## 2026-11-13 (juego conectado a la API, versión mínima de punta a punta)
 
 - Sin dependencias nuevas de producción. Se suman `@patio/contracts` y `@patio/theme` (workspace) y `vitest` 5.1.0 (ya usado en el repo) como devDependency del juego. Del contrato el juego importa SOLO tipos (`import type`): los validadores usan ajv y eval, no entran al bundle. El cliente HTTP es `fetch` propio (`src/lib/api.ts`), con tiempo máximo de 15 s; sin red es `ApiError` con status 0. Proxy de `/v1` a 127.0.0.1:8080 en Vite; en producción `VITE_API_URL`.
