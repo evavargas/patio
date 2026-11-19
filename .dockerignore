@@ -1,0 +1,20 @@
+# Mantiene el contexto chico y fuera de la imagen todo lo que no debe viajar.
+**/node_modules
+**/dist
+.git
+.github
+.claude
+docs
+documentation
+Untitled.blend
+**/.env
+**/.env.*
+**/*.pem
+**/*.keystore
+**/*.jks
+secrets
+backups
+**/*.archive
+**/*.dump
+**/coverage
+**/.DS_Store

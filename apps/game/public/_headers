@@ -1,0 +1,4 @@
+# Cloudflare Pages. Sin CSP estricta todavia: falta medir que necesita three.js/Rapier (workers, wasm) antes de fijarla.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

@@ -183,7 +183,7 @@ Apodos duplicados dentro de un grupo, límite de frecuencia de gestos, silenciar
 
 | Tema | Detalle |
 | --- | --- |
-| Perfil | No existe. Falta apodo, puntaje, elegir tema y modo, selector de idioma y ver el código de recuperación (hoy se muestra una sola vez). `GET /v1/me` no se usa todavía. |
+| Perfil | Hecho (2026-11-13): apodo, puntaje, modo, tema (oculto con un solo tema), idioma. Falta: ver el código de recuperación (hoy se muestra una sola vez; la API no puede reemitirlo) y que `ThemeProvider` acepte almacenamiento inyectable para Capacitor. Sin probar con lector de pantalla ni axe. |
 | Assets de desafíos | No hay `packages/assets` ni manifiesto: el juego muestra el `assetId` como texto ("manzana", "bolsa") y las piezas son círculos. Hace falta nombre traducible e imagen por `assetId`. |
 | Términos | El texto de la pantalla de Registro es provisional; falta la redacción y revisión (doc 09). |
 | Reglas con contenido imposible | `equalShare` con piezas no divisibles o `targetCounts` que no suma el total nunca se logran. El juego no avisa (no muestra la solución). Conviene que el panel avise al crear el desafío. |
@@ -193,3 +193,9 @@ Apodos duplicados dentro de un grupo, límite de frecuencia de gestos, silenciar
 | Capacitor | No agregado (sin Android SDK). La abstracción de almacenamiento está lista para Preferences. |
 | axe-core | No está en el repo: la auditoría automática de accesibilidad del juego no se corrió. Falta TalkBack y lector en dispositivo. |
 | Tailwind en el juego | Decidido en doc 05 pero no instalado: el juego usa CSS plano con tokens del tema. |
+| Despliegue: región de Cloud Run | Propuesta `us-central1` (Tier 1). São Paulo es Tier 2 y el descuento gratuito se calcula a precios de Tier 1 (cloud.google.com/run/pricing, 2026-11-18): puede agotarse antes. Latencia hacia Uruguay sin medir. Decide la persona responsable. |
+| Despliegue: destino del respaldo | Propuesta artefactos de GitHub con retención de 30 días. A verificar la cuota de almacenamiento del plan, el apagado de flujos programados en repos privados (documentado solo para públicos) y que `mongodump` y `gpg` funcionen en el runner con M0. Alternativas: R2 o Cloud Storage. |
+| Despliegue: carga inicial | No existe el comando de carga inicial (reglas, palabras vacías) del doc 04; solo `create-admin`. Hasta tenerlo, las reglas y palabras se cargan desde el panel. A verificar que la API funcione con `settings` vacío en una base nueva. |
+| Despliegue: valores a verificar | `TRUST_PROXY_HOPS` real detrás de Cloud Run (prueba en el runbook), versión de MongoDB de Atlas M0, que Pages acepte `PNPM_VERSION=12.10.1` y `NODE_VERSION=24.18.0`, almacenamiento gratuito de Artifact Registry, límite diario de Gmail SMTP. |
+| Despliegue: CSP | El juego no tiene CSP todavía (falta medir three.js y Rapier). La CSP del panel usa `style-src 'self'`: a probar en navegador por si algún componente usa estilos en línea. |
+| Despliegue: Atlas abierto | Atlas con `0.0.0.0/0` porque Cloud Run no tiene IP fija (riesgo registrado en el runbook). Revisar si el proyecto deja de ser gratuito. |

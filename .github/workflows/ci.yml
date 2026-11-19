@@ -1,0 +1,49 @@
+# CI: lint, tipos, pruebas (con Mongo), contraste de temas, compilacion de las apps y de la imagen de la API.
+# Sin secretos y sin pasos que envien datos a terceros. No publica nada.
+# Pendiente (no existe todavia): axe en Playwright, pnpm test:e2e.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mongo:
+        image: mongo:8.0.34 # misma version que docker-compose.yml
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.18.0
+      - run: corepack enable # pnpm sale de "packageManager" en package.json
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm themes:check
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          VITE_API_URL: https://api.ci.invalid # solo para que el panel arme su CSP; no se publica
+
+  api-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f apps/api/Dockerfile -t patio-api:ci .

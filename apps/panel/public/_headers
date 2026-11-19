@@ -1,4 +1,5 @@
-# Cloudflare Pages. CSP estricta: sin scripts en linea. Reemplazar API_ORIGIN por el origen real de la API.
+# Cloudflare Pages. CSP estricta: sin scripts en linea.
+# API_ORIGIN lo reemplaza la compilacion (vite.config.ts) por el origen de VITE_API_URL. No lo edites a mano.
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' API_ORIGIN; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff

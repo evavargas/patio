@@ -185,6 +185,21 @@ Detalle en `docs/design/prototipo-pantallas.md`. Sin fecha a pedido de la person
 - Jugadores: filtros en la URL (`group`, `level`, `inactive`, `player`); paginación por cursor con "Cargar más" (`useInfiniteQuery`).
 - Grupos: dnd-kit con asa propia por tarjeta, sensores de puntero, táctil y teclado (flechas izquierda y derecha saltan de columna), "Mover a..." en cada tarjeta, selección múltiple, actualización optimista con restauración y "Deshacer" que manda el movimiento inverso. Cada columna carga hasta 100 jugadores.
 
+## 2026-11-13 (juego: pantalla Perfil)
+
+- Perfil es un estado `profile` del store, accesible solo desde el patio con el botón "Mi perfil" del HUD. Pausa la escena (como el resto de pantallas). Al abrir el foco va al h1; al volver, al botón (`focusProfileButton`, que el HUD consume una vez).
+- Contenido: apodo y puntaje de `GET /v1/me` (mientras llega o si falla, se usan el apodo de la sesión y el puntaje de `GET /day`), tres botones de modo con ícono y texto (`aria-pressed`), selector de tema solo si `THEMES.length > 1`, idioma es-UY/en. Sin nivel, ranking, metas ni código de recuperación (no se vuelve a mostrar; ver open-questions).
+- Persistencia: el idioma usa `webStorage` (clave `patio-locale`). Tema y modo los persiste `ThemeProvider` de `@patio/theme` con `localStorage` directo (mismas claves que `theme-init.js`), no con `webStorage`. Con Capacitor hay que decidir si el proveedor recibe un almacenamiento inyectable.
+
+## Despliegue preparado (2026-11-18, nada ejecutado hacia afuera)
+
+- Imagen de la API (`apps/api/Dockerfile`, contexto la raíz del repo): cuatro etapas, Node 24.18.0 slim, pnpm vía corepack, cuenta `node`, `NODE_ENV=production` en la imagen, escucha en `PORT`. Conserva la estructura del workspace en lugar de `pnpm deploy`: `@patio/contracts` se ejecuta como TypeScript con el soporte nativo de Node, que no lo hace bajo `node_modules`. Cloud Run exige `--platform linux/amd64` al construir desde un Mac arm64.
+- CI (`.github/workflows/ci.yml`): lint, tipos, `themes:check`, pruebas con servicio `mongo:8.0.34`, build de las apps y build de la imagen (sin publicarla). Faltan axe y e2e porque no existen. Acciones por etiqueta mayor (`@v7`; últimas versiones leídas de la API de GitHub el 2026-11-18); fijarlas por SHA queda pendiente.
+- Respaldo (`.github/workflows/backup.yml`, propuesta pendiente de confirmar): 06:17 UTC (03:17 Montevideo), `mongodump` desde la imagen `mongo:8.0.34`, cifrado `gpg` simétrico AES256, artefacto con retención de 30 días. Secretos `BACKUP_MONGODB_URI` y `BACKUP_ENCRYPTION_KEY` por nombre.
+- CSP del panel: `public/_headers` conserva el marcador `API_ORIGIN` y un plugin de `apps/panel/vite.config.ts` lo reemplaza por el origen de `VITE_API_URL`; con `CF_PAGES=1` la compilación falla si falta. Ambas apps llevan `_redirects` de aplicación de una página. En Pages hay que fijar `NODE_VERSION` y `PNPM_VERSION`.
+- Atlas abierto a `0.0.0.0/0` por falta de IP fija en Cloud Run; protegen contraseñas largas y cuentas de base con permisos mínimos. Runbook: `docs/runbook-despliegue.md`.
+- La API en producción rechaza arrancar sin `MONGODB_URI`, `MONGODB_DB`, secretos de 32 o más caracteres distintos entre sí, `PANEL_URL` y `SMTP_*` (probado en el contenedor). El seed se niega fuera de `NODE_ENV=development` contra Mongo local (probado en la imagen).
+
 ## Decisiones anteriores (resumen)
 
 - Sin modo offline. Sin consentimiento parental: solo casilla de términos. ID aleatorio generado por la app, apodo libre con filtro, guardado en el servidor.

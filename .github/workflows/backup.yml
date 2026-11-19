@@ -1,0 +1,45 @@
+# Respaldo diario de MongoDB Atlas (doc 04 y 10). Ver docs/runbook-despliegue.md, seccion de respaldo.
+# Secretos del repo (por nombre, nunca en este archivo):
+#   BACKUP_MONGODB_URI      cadena de conexion de la cuenta de Atlas de SOLO LECTURA (distinta de la de la API)
+#   BACKUP_ENCRYPTION_KEY   clave larga y aleatoria para cifrar el archivo
+# Destino: artefactos de GitHub con retencion de 30 dias = los ultimos 30 (propuesta, ver runbook).
+name: backup
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # 03:17 en Montevideo (UTC-3, sin horario de verano); cron de Actions es UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Volcar y cifrar
+        env:
+          BACKUP_MONGODB_URI: ${{ secrets.BACKUP_MONGODB_URI }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$BACKUP_MONGODB_URI" && test -n "$BACKUP_ENCRYPTION_KEY"
+          # mongodump viene en la imagen oficial de Mongo (misma version que el entorno local); la URI entra por variable, no por argumento
+          docker run --rm -e BACKUP_MONGODB_URI mongo:8.0.34 \
+            sh -c 'mongodump --uri="$BACKUP_MONGODB_URI" --archive --gzip' > patio.archive.gz
+          test -s patio.archive.gz
+          printf '%s' "$BACKUP_ENCRYPTION_KEY" | gpg --batch --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output "patio-$(date -u +%Y%m%d).archive.gz.gpg" patio.archive.gz
+          rm patio.archive.gz
+          ls -l patio-*.gpg
+      - uses: actions/upload-artifact@v7
+        with:
+          name: patio-backup-${{ github.run_id }}
+          path: patio-*.archive.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
