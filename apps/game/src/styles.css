@@ -60,7 +60,7 @@ input[type='checkbox'] { width: 1.5rem; height: 1.5rem; margin-right: var(--spac
   margin: calc(var(--size-knob) / -2) 0 0 calc(var(--size-knob) / -2);
   background: var(--c-surface-raised); border: var(--border-width) solid var(--c-border); border-radius: var(--t-radius-full);
 }
-.jump { width: var(--size-jump); height: var(--size-jump); border-radius: var(--t-radius-full); }
+.jump { width: var(--size-jump); height: var(--size-jump); padding: 0; display: grid; place-items: center; text-align: center; border-radius: var(--t-radius-full); }
 
 .boot { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; background: var(--c-background); }
 .screen-corner { position: absolute; top: var(--space-3); inset-inline-end: var(--space-3); }
