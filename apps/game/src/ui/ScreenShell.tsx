@@ -15,14 +15,12 @@ export function ScreenShell({ title, children, hasLanguage = false }: { title: s
           {title}
         </h1>
         {children}
-        {hasLanguage && (
-          <p>
-            <button type="button" className="secondary" lang={locale === 'en' ? 'es-UY' : 'en'} onClick={() => void changeLocale(locale === 'en' ? 'es-UY' : 'en')}>
-              {t('language')}
-            </button>
-          </p>
-        )}
       </main>
+      {hasLanguage && (
+        <button type="button" className="secondary screen-corner" lang={locale === 'en' ? 'es-UY' : 'en'} onClick={() => void changeLocale(locale === 'en' ? 'es-UY' : 'en')}>
+          {t('language')}
+        </button>
+      )}
     </div>
   );
 }

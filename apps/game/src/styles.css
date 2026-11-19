@@ -63,6 +63,7 @@ input[type='checkbox'] { width: 1.5rem; height: 1.5rem; margin-right: var(--spac
 .jump { width: var(--size-jump); height: var(--size-jump); border-radius: var(--t-radius-full); }
 
 .boot { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; background: var(--c-background); }
+.screen-corner { position: absolute; top: var(--space-3); inset-inline-end: var(--space-3); }
 .screen { position: fixed; inset: 0; overflow: auto; padding: var(--space-3); background: color-mix(in srgb, var(--c-background) 55%, transparent); display: grid; place-items: center; }
 .panel { width: min(100%, 40rem); padding: var(--space-4); background: var(--c-surface); border-radius: var(--t-radius-lg); box-shadow: var(--t-shadow-floating); }
 .panel h1, .panel h2 { margin: 0 0 var(--space-2); font-size: var(--t-text-2xl); line-height: var(--t-leading-tight); }
