@@ -40,6 +40,14 @@ input[type='text'], select {
   font: inherit; color: var(--c-text); background: var(--c-surface-raised);
   border: var(--border-width) solid var(--c-border); border-radius: var(--t-radius-md);
 }
+select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  padding-right: calc(var(--space-3) * 2 + 0.5rem);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - var(--space-3) - 0.4rem) 50%, calc(100% - var(--space-3)) 50%;
+  background-size: 0.4rem 0.4rem; background-repeat: no-repeat;
+}
+@media (forced-colors: active) { select { appearance: auto; background-image: none; padding-right: var(--space-3); } }
 input[aria-invalid='true'] { border-color: var(--c-danger); }
 input[type='checkbox'] { width: 1.5rem; height: 1.5rem; margin-right: var(--space-2); vertical-align: middle; }
 
