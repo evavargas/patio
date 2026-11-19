@@ -17,7 +17,7 @@ export function ScreenShell({ title, children, hasLanguage = false }: { title: s
         {children}
       </main>
       {hasLanguage && (
-        <button type="button" className="secondary screen-corner" lang={locale === 'en' ? 'es-UY' : 'en'} onClick={() => void changeLocale(locale === 'en' ? 'es-UY' : 'en')}>
+        <button type="button" className="secondary screen-corner" onClick={() => void changeLocale(locale === 'en' ? 'es-UY' : 'en')}>
           {t('language')}
         </button>
       )}
